@@ -29,13 +29,13 @@ background:radial-gradient(ellipse 40% 65% at 49.945% 68.261%,#ffd87a55,transpar
 background:radial-gradient(circle at 30% 40%,#111 0 12%,transparent 16%),radial-gradient(circle at 70% 65%,#111 0 12%,transparent 16%),linear-gradient(90deg,var(--roja) 45%,#111 45% 55%,var(--roja) 55%);box-shadow:0 0 14px 3px var(--oro-claro)}
 .abierta .mariquita{opacity:1;transform:scale(1)}
 .tarjeta{background:var(--papel);color:var(--texto);border:3px solid var(--azul);outline:2px solid var(--oro);outline-offset:-9px;border-radius:20px;padding:14px 22px 12px;margin-top:16px;width:min(460px,96vw);box-shadow:0 8px 24px #0008}
-.rayitas{font-size:clamp(1.3rem,6vw,1.8rem);letter-spacing:.14em;white-space:pre;margin:0 0 8px;color:var(--madera);font-weight:600}
 form{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-input[type=text]{font:inherit;font-size:1.2rem;padding:8px 14px;border-radius:12px;border:2px solid var(--tinta);background:var(--tarjeta);color:var(--texto);width:min(260px,100%);text-align:center}
+input[type=text]{font:inherit;font-size:1.5rem;letter-spacing:.14em;padding:8px 6px;border-radius:12px;border:2px solid var(--tinta);background:var(--tarjeta);color:var(--texto);width:min(320px,100%);text-align:center}
+input::placeholder{color:var(--madera);opacity:1;font-weight:600}
 button,#video a.boton{font:inherit;font-size:1.15rem;font-weight:600;padding:8px 24px;border-radius:12px;border:2px solid var(--tinta);background:var(--oro);color:var(--tinta);cursor:pointer;box-shadow:0 3px 0 var(--tinta)}
 input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--roja);outline-offset:2px}
 #mensaje{min-height:1.5em;margin:8px 0 0;color:var(--roja);font-weight:600}
-.abierta~.tarjeta form,.abierta~.tarjeta .rayitas{display:none}
+.abierta~.tarjeta form{display:none}
 .abierta~.tarjeta #mensaje{color:var(--madera);font-size:1.4rem;margin:0}
 #video{margin-top:16px;width:min(1000px,96vw,125vh)}#video iframe,#video video{width:100%;aspect-ratio:16/9;border:3px solid var(--oro);border-radius:12px;background:#000}
 .viendo #escena,.viendo p.sub{display:none}.viendo .tarjeta{order:0;margin:8px 0 0}
@@ -52,9 +52,8 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(-
     <div class="interior"></div><div class="hoja"></div><div class="luz"></div><span class="mariquita" style="left:8%;top:20%"></span><span class="mariquita" style="left:18%;top:62%"></span><span class="mariquita" style="left:30%;top:9%"></span><span class="mariquita" style="left:34%;top:80%"></span><span class="mariquita" style="left:67%;top:12%"></span><span class="mariquita" style="left:70%;top:72%"></span><span class="mariquita" style="left:83%;top:34%"></span><span class="mariquita" style="left:92%;top:66%"></span>
   </div>
   <div class="tarjeta">
-    <div class="rayitas" id="rayitas">_ _ _ _   _ _ _ _ _</div>
     <form id="formulario" autocomplete="off">
-      <input type="text" id="clave" aria-label="Clave" placeholder="Escriban aquí">
+      <input type="text" id="clave" aria-label="Clave" placeholder="_ _ _ _   _ _ _ _ _">
       <button type="submit">Abrir</button>
     </form>
     <div id="mensaje" role="status"></div>
