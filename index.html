@@ -38,7 +38,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(-
 .abierta~.tarjeta form{display:none}
 .abierta~.tarjeta #mensaje{color:var(--madera);font-size:1.4rem;margin:0}
 #video{margin-top:16px;width:min(1000px,96vw,125vh)}#video iframe,#video video{width:100%;aspect-ratio:16/9;border:3px solid var(--oro);border-radius:12px;background:#000}
-.viendo #escena,.viendo p.sub{display:none}.viendo .tarjeta{order:0;margin:8px 0 0}
+.viendo #escena,.viendo p.sub{display:none}.viendo .tarjeta{display:none}
 #video a.boton{display:inline-block;text-decoration:none}#video p{font-size:1.2rem;margin:0}
 .oculto{display:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -63,8 +63,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(-
 // Para poner el saludo, llena UNA de estas tres lineas:
 const VIDEO_ARCHIVO    = "";   // video guardado junto a esta pagina, p. ej. "saludo.mp4" (funciona sin internet)
 const VIDEO_DRIVE_URL  = "";   // enlace de Google Drive compartido «cualquiera con el enlace»
-const VIDEO_YOUTUBE_ID = "";   // id de YouTube no listado (solo si la pagina esta publicada en internet)
-const ESPERA_VIDEO_MS  = 5000; // tiempo para mirar la puerta abierta antes del video
+const VIDEO_YOUTUBE_ID = "W9DWsdPvL0A";   // id de YouTube no listado (solo si la pagina esta publicada en internet)
 const HUELLA_CLAVE = 15438965081178;
 
 function normalizar(texto) {
@@ -92,7 +91,7 @@ function contenidoVideo(youtubeId, driveUrl, archivo) {
   }
   if (youtubeId) {
     return '<iframe src="https://www.youtube-nocookie.com/embed/' + youtubeId +
-           '?autoplay=1&rel=0" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+           '?autoplay=1&rel=0&playsinline=1" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
   }
   if (driveUrl) {
     const drive = /drive\.google\.com\/file\/d\/([\w-]+)/.exec(driveUrl);
@@ -114,18 +113,11 @@ function intentar(texto, ui) {
 if (typeof document !== 'undefined') {
   const ui = {
     abrirPuerta: function (html) {
-      document.getElementById('escena').classList.add('abierta');
-      document.getElementById('mensaje').textContent = '¡Se abrió la puerta!';
-      setTimeout(function () {
-        const v = document.getElementById('video');
-        v.innerHTML = html; v.classList.remove('oculto');
-        // con video de verdad, el recuadro toma el lugar de la puerta
-        if (v.querySelector('video, iframe')) {
-          document.body.classList.add('viendo');
-          document.getElementById('mensaje').textContent = 'Un saludo para ustedes';
-          window.scrollTo(0, 0);
-        }
-      }, ESPERA_VIDEO_MS);
+      // El video abre la puerta: se pone en el mismo clic o Enter, sin espera, para que arranque solo y con sonido.
+      const v = document.getElementById('video');
+      v.innerHTML = html; v.classList.remove('oculto');
+      document.body.classList.add('viendo');
+      window.scrollTo(0, 0);
     },
     mostrarMensaje: function (m) { document.getElementById('mensaje').textContent = m; }
   };
